@@ -1,0 +1,30 @@
+pt-BR:
+  activerecord:
+    attributes:
+      order:
+        statuses:
+          pending: "Pendente"
+          approved: "Aprovado"
+          rejected: "Rejeitado"
+          completed: "Concluído"
+          cancelled: "Cancelado"
+      user:
+        roles:
+          admin: "Administrador"
+          manager: "Gerente"
+          customer: "Cliente"
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      long: "%d de %B de %Y"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      long: "%d de %B de %Y às %H:%M"
+  number:
+    currency:
+      format:
+        unit: "R$"
+        separator: ","
+        delimiter: "."
+        format: "%u %n"

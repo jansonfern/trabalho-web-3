@@ -1,0 +1,13 @@
+<h1>Pedido Recebido - #<%= @order.id %></h1>
+<p>Olá <%= @user.name %>,</p>
+<p>Seu pedido foi recebido e está sendo processado.</p>
+<p>Você pode acompanhar o status do seu pedido clicando no link abaixo:</p>
+<%= link_to "Acompanhar Pedido", @url %>
+
+<h3>Resumo do Pedido:</h3>
+<ul>
+  <% @order.order_items.each do |item| %>
+    <li><%= item.quantity %>x <%= item.product.name %> - <%= number_to_currency(item.price * item.quantity) %></li>
+  <% end %>
+</ul>
+<p><strong>Total: <%= number_to_currency(@order.total_amount) %></strong></p>
