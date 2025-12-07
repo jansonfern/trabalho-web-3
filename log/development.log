@@ -618,3 +618,162 @@ Filter chain halted as :authenticate_request! rendered or redirected
 Completed 401 Unauthorized in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
 
 
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (168.0ms)[0m  [1m[35mCREATE DATABASE "trabalho_final_jansonfern_development" ENCODING = 'unicode' /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (318.2ms)[0m  [1m[35mCREATE DATABASE "trabalho_final_jansonfern_test" ENCODING = 'unicode' /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35mSQL (1.3ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "comments" CASCADE /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (27.3ms)[0m  [1m[35mCREATE TABLE "comments" ("id" bigserial primary key, "content" text NOT NULL, "created_at" timestamp(6) NOT NULL, "product_id" bigint NOT NULL, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (9.3ms)[0m  [1m[35mCREATE INDEX "index_comments_on_product_id" ON "comments" ("product_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (9.4ms)[0m  [1m[35mCREATE INDEX "index_comments_on_user_id" ON "comments" ("user_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mDROP TABLE IF EXISTS "notifications" CASCADE /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (17.3ms)[0m  [1m[35mCREATE TABLE "notifications" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "message" text NOT NULL, "notification_type" character varying NOT NULL, "read" boolean DEFAULT FALSE, "title" character varying NOT NULL, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (5.9ms)[0m  [1m[35mCREATE INDEX "index_notifications_on_user_id" ON "notifications" ("user_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "order_items" CASCADE /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (10.6ms)[0m  [1m[35mCREATE TABLE "order_items" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "order_id" bigint NOT NULL, "price" decimal(10,2) NOT NULL, "product_id" bigint NOT NULL, "quantity" integer DEFAULT 1 NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (22.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_order_items_on_order_id_and_product_id" ON "order_items" ("order_id", "product_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (5.9ms)[0m  [1m[35mCREATE INDEX "index_order_items_on_order_id" ON "order_items" ("order_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (5.7ms)[0m  [1m[35mCREATE INDEX "index_order_items_on_product_id" ON "order_items" ("product_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mDROP TABLE IF EXISTS "orders" CASCADE /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (15.5ms)[0m  [1m[35mCREATE TABLE "orders" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "delivery_address" text, "status" character varying DEFAULT 'pending', "total_amount" decimal(10,2) DEFAULT 0.0, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (6.2ms)[0m  [1m[35mCREATE INDEX "index_orders_on_user_id" ON "orders" ("user_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "products" CASCADE /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (25.2ms)[0m  [1m[35mCREATE TABLE "products" ("id" bigserial primary key, "category" character varying, "created_at" timestamp(6) NOT NULL, "description" text, "name" character varying NOT NULL, "price" decimal(10,2) NOT NULL, "status" character varying DEFAULT 'pending', "stock_quantity" integer DEFAULT 0, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (8.6ms)[0m  [1m[35mCREATE INDEX "index_products_on_user_id" ON "products" ("user_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mDROP TABLE IF EXISTS "roles" CASCADE /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (20.2ms)[0m  [1m[35mCREATE TABLE "roles" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "description" text, "name" character varying, "updated_at" timestamp(6) NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (10.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_roles_on_name" ON "roles" ("name") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (19.8ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "email" character varying NOT NULL, "name" character varying NOT NULL, "password_digest" character varying NOT NULL, "role_id" bigint NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (13.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (7.2ms)[0m  [1m[35mCREATE INDEX "index_users_on_role_id" ON "users" ("role_id") /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (10.5ms)[0m  [1m[35mALTER TABLE "comments" ADD CONSTRAINT "fk_rails_a0d280f6e4"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (7.7ms)[0m  [1m[35mALTER TABLE "comments" ADD CONSTRAINT "fk_rails_03de2dc08c"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (5.9ms)[0m  [1m[35mALTER TABLE "notifications" ADD CONSTRAINT "fk_rails_b080fb4855"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (7.8ms)[0m  [1m[35mALTER TABLE "order_items" ADD CONSTRAINT "fk_rails_e3cb28f071"
+FOREIGN KEY ("order_id")
+  REFERENCES "orders" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (5.2ms)[0m  [1m[35mALTER TABLE "order_items" ADD CONSTRAINT "fk_rails_f1a29ddd47"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (5.9ms)[0m  [1m[35mALTER TABLE "orders" ADD CONSTRAINT "fk_rails_f868b47f6a"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mALTER TABLE "products" ADD CONSTRAINT "fk_rails_dee2631783"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (4.8ms)[0m  [1m[35mALTER TABLE "users" ADD CONSTRAINT "fk_rails_642f17018b"
+FOREIGN KEY ("role_id")
+  REFERENCES "roles" ("id")
+ /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (17.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (5.7ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251205222605) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20251205222533),
+(20251205222523),
+(20251205222516),
+(20251201172923),
+(20251201172916),
+(20251201172839),
+(20251201172834),
+(20251201172801),
+(20251201172700); /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (11.3ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (3.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (2.6ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-12-06 23:48:00.858153', '2025-12-06 23:48:00.858158') RETURNING "key" /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (2.7ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'dd04907c135e48364747bfb427b195c0b524b3d0', '2025-12-06 23:48:00.874743', '2025-12-06 23:48:00.874747') RETURNING "key" /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6766052674061280810) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[34mSELECT pg_advisory_unlock(6766052674061280810) /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Load (1.0ms)[0m  [1m[34mSELECT "roles".* FROM "roles" WHERE "roles"."name" = 'admin' LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "roles" WHERE "roles"."name" = 'admin' LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Create (2.0ms)[0m  [1m[32mINSERT INTO "roles" ("created_at", "description", "name", "updated_at") VALUES ('2025-12-06 23:48:03.267292', 'Administrador do sistema com acesso total', 'admin', '2025-12-06 23:48:03.267292') RETURNING "id" /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mTRANSACTION (4.4ms)[0m  [1m[35mCOMMIT /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Load (0.7ms)[0m  [1m[34mSELECT "roles".* FROM "roles" WHERE "roles"."name" = 'manager' LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Exists? (4.7ms)[0m  [1m[34mSELECT 1 AS one FROM "roles" WHERE "roles"."name" = 'manager' LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Create (0.6ms)[0m  [1m[32mINSERT INTO "roles" ("created_at", "description", "name", "updated_at") VALUES ('2025-12-06 23:48:03.295834', 'Gerente que pode criar e gerenciar produtos e pedidos', 'manager', '2025-12-06 23:48:03.295834') RETURNING "id" /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mTRANSACTION (1.7ms)[0m  [1m[35mCOMMIT /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Load (0.7ms)[0m  [1m[34mSELECT "roles".* FROM "roles" WHERE "roles"."name" = 'customer' LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Exists? (5.4ms)[0m  [1m[34mSELECT 1 AS one FROM "roles" WHERE "roles"."name" = 'customer' LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mRole Create (1.4ms)[0m  [1m[32mINSERT INTO "roles" ("created_at", "description", "name", "updated_at") VALUES ('2025-12-06 23:48:03.319704', 'Cliente que pode fazer pedidos e avaliar produtos', 'customer', '2025-12-06 23:48:03.319704') RETURNING "id" /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mTRANSACTION (1.6ms)[0m  [1m[35mCOMMIT /*application='TrabalhoFinalJansonfern'*/[0m
+Started GET "/up" for 172.18.0.1 at 2025-12-07 00:18:08 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (5.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TrabalhoFinalJansonfern'*/[0m
+Processing by Rails::HealthController#show as HTML
+  Rendering html template
+  Rendered html template (Duration: 0.1ms | GC: 0.0ms)
+Completed 200 OK in 769ms (Views: 206.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mActiveRecord::InternalMetadata Load (14.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TrabalhoFinalJansonfern'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (3.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TrabalhoFinalJansonfern'*/[0m
+Started GET "/up" for 172.18.0.1 at 2025-12-07 02:10:18 +0000
+Processing by Rails::HealthController#show as HTML
+  Rendering html template
+  Rendered html template (Duration: 0.1ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 172.18.0.1 at 2025-12-07 02:10:36 +0000
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /usr/local/bundle/gems/railties-8.1.1/libtemplates/rails/welcome/index.html.erb
+  Rendered /usr/local/bundle/gems/railties-8.1.1/libtemplates/rails/welcome/index.html.erb (Duration: 1.1ms | GC: 0.0ms)
+Completed 200 OK in 447ms (Views: 8.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/icon.png" for 172.18.0.1 at 2025-12-07 02:10:38 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/icon.png"):
+  
+Started GET "/api-docs" for 172.18.0.1 at 2025-12-07 02:10:44 +0000
+Started GET "/api-docs/index.html" for 172.18.0.1 at 2025-12-07 02:10:44 +0000
+Started GET "/api-docs/swagger-ui-standalone-preset.js" for 172.18.0.1 at 2025-12-07 02:10:44 +0000
+Started GET "/api-docs/swagger-ui.css" for 172.18.0.1 at 2025-12-07 02:10:44 +0000
+Started GET "/api-docs/swagger-ui-bundle.js" for 172.18.0.1 at 2025-12-07 02:10:44 +0000
+Started GET "/api-docs/v1/swagger.yaml" for 172.18.0.1 at 2025-12-07 02:10:45 +0000
+Started GET "/api-docs/favicon-32x32.png" for 172.18.0.1 at 2025-12-07 02:10:45 +0000
+Started GET "/up" for 172.18.0.1 at 2025-12-07 02:11:36 +0000
+Processing by Rails::HealthController#show as HTML
+  Rendering html template
+  Rendered html template (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 2.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/favicon.ico" for 172.18.0.1 at 2025-12-07 02:11:37 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/up" for 172.18.0.1 at 2025-12-07 02:11:43 +0000
+Processing by Rails::HealthController#show as HTML
+  Rendering html template
+  Rendered html template (Duration: 0.1ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 11.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+

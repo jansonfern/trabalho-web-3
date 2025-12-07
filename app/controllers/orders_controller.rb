@@ -45,6 +45,9 @@ class OrdersController < ApplicationController
         end
       end
 
+      # Enviar email de confirmação de pedido
+      OrderMailer.order_created(@order).deliver_now
+
       render json: @order.as_json(include: [:user, order_items: { include: :product }]), status: :created
     else
       render json: {
@@ -83,6 +86,8 @@ class OrdersController < ApplicationController
   def approve
     authorize @order, :approve?
     if @order.update(status: 'approved')
+      # Enviar email de atualização de status
+      OrderMailer.order_status_changed(@order).deliver_now
       render json: @order, status: :ok
     else
       render json: {
@@ -95,6 +100,8 @@ class OrdersController < ApplicationController
   def reject
     authorize @order, :reject?
     if @order.update(status: 'rejected')
+      # Enviar email de atualização de status
+      OrderMailer.order_status_changed(@order).deliver_now
       render json: @order, status: :ok
     else
       render json: {
@@ -107,6 +114,8 @@ class OrdersController < ApplicationController
   def complete
     authorize @order, :complete?
     if @order.update(status: 'completed')
+      # Enviar email de atualização de status
+      OrderMailer.order_status_changed(@order).deliver_now
       render json: @order, status: :ok
     else
       render json: {

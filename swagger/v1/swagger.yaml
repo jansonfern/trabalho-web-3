@@ -1,0 +1,237 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/auth/register":
+    post:
+      summary: Registra um novo usuário
+      tags:
+      - Authentication
+      parameters: []
+      responses:
+        '201':
+          description: Usuário criado com sucesso
+        '422':
+          description: Erro de validação
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    email:
+                      type: string
+                    password:
+                      type: string
+                    password_confirmation:
+                      type: string
+                  required:
+                  - name
+                  - email
+                  - password
+                  - password_confirmation
+  "/auth/login":
+    post:
+      summary: Realiza login
+      tags:
+      - Authentication
+      parameters: []
+      responses:
+        '200':
+          description: Login realizado com sucesso
+        '401':
+          description: Credenciais inválidas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+              - email
+              - password
+  "/auth/me":
+    get:
+      summary: Retorna dados do usuário autenticado
+      tags:
+      - Authentication
+      security:
+      - Bearer: []
+      responses:
+        '200':
+          description: Dados do usuário
+        '401':
+          description: Não autorizado
+  "/orders":
+    get:
+      summary: Lista pedidos
+      tags:
+      - Orders
+      security:
+      - Bearer: []
+      responses:
+        '200':
+          description: Lista de pedidos
+    post:
+      summary: Cria um novo pedido
+      tags:
+      - Orders
+      security:
+      - Bearer: []
+      parameters: []
+      responses:
+        '201':
+          description: Pedido criado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                order:
+                  type: object
+                  properties:
+                    delivery_address:
+                      type: string
+                    order_items:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          product_id:
+                            type: integer
+                          quantity:
+                            type: integer
+  "/orders/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Mostra um pedido
+      tags:
+      - Orders
+      security:
+      - Bearer: []
+      responses:
+        '200':
+          description: Pedido encontrado
+  "/orders/{id}/approve":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: Aprova um pedido
+      tags:
+      - Orders
+      security:
+      - Bearer: []
+      responses:
+        '200':
+          description: Pedido aprovado
+  "/products":
+    get:
+      summary: Lista produtos
+      tags:
+      - Products
+      security:
+      - Bearer: []
+      responses:
+        '200':
+          description: Lista de produtos
+    post:
+      summary: Cria um novo produto
+      tags:
+      - Products
+      security:
+      - Bearer: []
+      parameters: []
+      responses:
+        '201':
+          description: Produto criado
+        '401':
+          description: Não autorizado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    price:
+                      type: number
+                    stock_quantity:
+                      type: integer
+                    category:
+                      type: string
+                  required:
+                  - name
+                  - description
+                  - price
+                  - stock_quantity
+                  - category
+  "/products/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Mostra um produto
+      tags:
+      - Products
+      security:
+      - Bearer: []
+      responses:
+        '200':
+          description: Produto encontrado
+        '404':
+          description: Produto não encontrado
+  "/products/{id}/approve":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: Aprova um produto
+      tags:
+      - Products
+      security:
+      - Bearer: []
+      responses:
+        '200':
+          description: Produto aprovado
+servers:
+- url: http://localhost:3000
+  description: Servidor de desenvolvimento
+components:
+  securitySchemes:
+    Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

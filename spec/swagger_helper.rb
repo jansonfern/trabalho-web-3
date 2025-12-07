@@ -24,14 +24,19 @@ RSpec.configure do |config|
       paths: {},
       servers: [
         {
-          url: 'https://{defaultHost}',
-          variables: {
-            defaultHost: {
-              default: 'www.example.com'
-            }
+          url: 'http://localhost:3000',
+          description: 'Servidor de desenvolvimento'
+        }
+      ],
+      components: {
+        securitySchemes: {
+          Bearer: {
+            type: :http,
+            scheme: :bearer,
+            bearerFormat: 'JWT'
           }
         }
-      ]
+      }
     }
   }
 
